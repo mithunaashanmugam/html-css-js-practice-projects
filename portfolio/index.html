@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithunaa S S | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="logo" href="#">Mithunaa S S</a>
+
+        <nav id="nav" class="navigation">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="controls">
+            <button id="theme-toggle" type="button">🌓</button>
+            <button id="nav-toggle" type="button">☰</button>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="section hero">
+            <h1>Hi, I'm <span class="accent">Mithunaa S S</span></h1>
+            <p class="lead">Front-end developer exploring HTML, CSS, and JavaScript.</p>
+            <a href="#projects">View My Work</a>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section about">
+            <h2>About Me</h2>
+            <p>
+                I am learning front-end development and focusing on building responsive,
+                interactive websites using HTML, CSS, and JavaScript.
+            </p>
+            <img src="images/girl.jpg" alt="Photo" width="100">
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section projects">
+            <h2>Projects</h2>
+
+            <div class="project-list">
+
+                <div class="project-card">
+                    <h3>Todo App</h3>
+                    <p>A simple CRUD todo application using JavaScript and localStorage.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Quatoes Generator</h3>
+                    <p>Fetches random quotes.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Tic Tac Toe</h3>
+                    <p>A fun mini-game built with JavaScript.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section contact">
+            <h2>Contact</h2>
+
+            <form id="contact-form">
+                <label for="name">Name</label>
+                <input id="name" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>© <span id="year"></span> Mithunaa</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

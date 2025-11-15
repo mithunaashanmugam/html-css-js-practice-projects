@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Quotes — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="quote-app">
+    <header class="quote-header">
+      <h1>Random Quotes</h1>
+      <p class="subtitle">Inspire yourself — one quote at a time</p>
+    </header>
+
+    <section class="quote-card" aria-live="polite">
+      <blockquote id="quote-text" class="quote-text">“Loading quote…”</blockquote>
+      <div id="quote-author" class="quote-author">—</div>
+
+      <div class="actions">
+        <button id="new-quote" type="button" aria-label="Get new quote">New Quote</button>
+        <button id="copy-quote" type="button" aria-label="Copy quote">Copy</button>
+        <button id="save-quote" type="button" aria-label="Save quote">Save</button>
+        <button id="view-saved" type="button" aria-label="View saved quotes">Saved</button>
+      </div>
+    </section>
+
+    <footer class="quote-footer">
+      <small>Quotes provided by a public API (with local fallback).</small>
+    </footer>
+  </main>
+
+  <!--SLIDE-OUT SAVED QUOTES DRAWER (WORKS ON LAPTOP & MOBILE) -->
+  <aside id="saved-drawer" class="saved-drawer" aria-hidden="true" aria-label="Saved quotes">
+    <div class="drawer-header">
+      <h2>Saved Quotes</h2>
+      <button id="close-drawer" aria-label="Close saved quotes">&times;</button>
+    </div>
+
+    <div id="saved-list" class="saved-list" role="list">
+      <!-- saved quotes will be inserted here -->
+    </div>
+
+    <div class="drawer-footer">
+      <button id="clear-all-saved" type="button">Clear All</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

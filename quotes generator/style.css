@@ -1,0 +1,170 @@
+/* projects/quotes-app/style.css - Random Quotes app + Saved Drawer */
+
+/* Reset & base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: #f3f4f6;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* App container */
+.quote-app {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.08);
+  overflow: visible;
+  padding: 1.25rem;
+}
+
+/* Header */
+.quote-header { text-align: center; margin-bottom: .5rem; }
+.quote-header h1 { font-size: 1.25rem; margin-bottom: .25rem; }
+.subtitle { color: #64748b; font-size: .92rem }
+
+/* Quote card */
+.quote-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border: 1px solid #e6eef6;
+  margin: 0.5rem 0 1rem 0;
+}
+.quote-text { font-size: 1.25rem; font-weight: 600; line-height: 1.32; }
+/* make blockquote look nice */
+.quote-text::before { content: '“'; margin-right: .25rem; color: #94a3b8; font-size: 1.6rem }
+.quote-author { text-align: right; color: #64748b; font-weight: 600; }
+
+/* Actions row */
+.actions { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; margin-top:.5rem; }
+.actions button {
+  padding: .55rem .8rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.actions button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2,6,23,0.04); }
+#new-quote { background: #2563eb; color: #fff; border: none; }
+#copy-quote { background: #f8fafc; }
+#save-quote { background: #fff7ed; border-color: #fde68a; }
+
+/* Footer small text */
+.quote-footer { text-align:center; color: #94a3b8; font-size: .9rem; margin-top: .75rem; }
+
+/* ───────────────────────────────────────────── */
+/*              SLIDE-OUT SAVED DRAWER           */
+/* ───────────────────────────────────────────── */
+
+.saved-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 360px;
+  max-width: 92%;
+  background: #ffffff;
+  box-shadow: -12px 0 40px rgba(2,6,23,0.08);
+  transform: translateX(110%);
+  transition: transform 320ms cubic-bezier(.2,.9,.2,1);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+/* visible */
+.saved-drawer.open {
+  transform: translateX(0%);
+}
+
+/* header */
+.drawer-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  border-bottom: 1px solid #eef2f7;
+  padding-bottom: .5rem;
+}
+.drawer-header h2 { font-size: 1.05rem; }
+.drawer-header button {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* saved list */
+.saved-list {
+  overflow-y: auto;
+  padding: .5rem 0;
+  margin-top: .5rem;
+  flex: 1 1 auto;
+}
+
+/* saved item */
+.saved-item {
+  border: 1px solid #eef2f7;
+  padding: .75rem;
+  border-radius: 8px;
+  margin-bottom: .6rem;
+  background: #fbfdff;
+  display:flex;
+  gap:.6rem;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+.saved-item .meta { flex: 1 1 auto; }
+.saved-item .text { font-weight:600; margin-bottom: .4rem; }
+.saved-item .author { color:#64748b; font-size:.9rem; }
+
+/* drawer action buttons */
+.saved-actions { display:flex; gap:.5rem; align-items:center; }
+.saved-actions button {
+  padding: .35rem .5rem;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+/* drawer footer */
+.drawer-footer {
+  border-top:1px solid #eef2f7;
+  padding-top: .6rem;
+  text-align:center;
+}
+
+/* responsive tweaks */
+@media (max-width:540px) {
+  .saved-drawer { width: 92%; }
+  .quote-text { font-size: 1.1rem; }
+}
+
+/* utility */
+.hidden { display:none; }
+/* ensure Saved button is topmost and clickable */
+.actions button#view-saved {
+  position: relative !important;
+  z-index: 2000 !important;
+  pointer-events: auto !important;
+}
+#close-drawer {
+  position: relative;
+  z-index: 2000;
+  cursor: pointer;
+  pointer-events: auto;
+}

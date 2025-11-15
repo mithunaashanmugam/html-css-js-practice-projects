@@ -1,0 +1,219 @@
+/* -------------------------
+   BASIC RESET + VARIABLES
+--------------------------*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --card: #f3f4f6;
+    --header-bg: #ffffff;
+}
+
+/* Dark mode (activated later with JS) */
+:root.dark {
+    --bg: #101827;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+    --card: #1f2937;
+    --header-bg: #111827;
+}
+
+/* -------------------------
+   GENERAL PAGE STYLING
+--------------------------*/
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: 70px; /* space for header */
+}
+
+/* Limit width */
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 3rem 1rem;
+}
+
+/* -------------------------
+   HEADER
+--------------------------*/
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--header-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+/* Right-side buttons */
+.controls {
+    display: flex;
+    gap: 1rem;
+}
+
+button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Hide mobile menu button on desktop */
+#nav-toggle {
+    display: none;
+}
+
+/* -------------------------
+   HERO SECTION
+--------------------------*/
+.hero {
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.lead {
+    color: var(--muted);
+}
+
+/* -------------------------
+   ABOUT SECTION
+--------------------------*/
+.about img {
+    margin-top: 1rem;
+    width: 220px;
+    border-radius: 10px;
+}
+
+/* -------------------------
+   PROJECTS SECTION
+--------------------------*/
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.project-card {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.project-card h3 {
+    margin-bottom: 0.4rem;
+}
+
+/* -------------------------
+   CONTACT FORM
+--------------------------*/
+form {
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+    background: var(--accent);
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.9;
+}
+
+/* -------------------------
+   FOOTER
+--------------------------*/
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+}
+
+/* -------------------------
+   RESPONSIVE NAVIGATION
+--------------------------*/
+@media (max-width: 800px) {
+    .navigation {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        background: var(--header-bg);
+        flex-direction: column;
+        padding: 1rem;
+        border-left: 1px solid rgba(0,0,0,0.1);
+        transform: translateX(120%);
+        transition: 0.3s;
+    }
+
+    .navigation.open {
+        transform: translateX(0%);
+    }
+
+    #nav-toggle {
+        display: inline-block;
+        font-size: 1.5rem;
+    }
+}
